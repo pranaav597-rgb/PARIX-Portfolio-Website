@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171927">
+  <meta name="description" content="A browser-based creative design studio. Create, edit, save locally and export designs.">
+  <title>Canvasly — Creative Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Canvasly home">
+        <span class="brand-mark">c</span><span>canvasly</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home">Home</button>
+        <button class="nav-link" data-view="projects">My projects</button>
+        <button class="nav-link" data-view="templates">Templates</button>
+      </nav>
+      <div class="top-actions">
+        <span class="local-badge"><i></i> Saved on this device</span>
+        <button class="button button-primary" id="topCreate">＋ Create design</button>
+      </div>
+    </header>
+
+    <main id="dashboardView" class="dashboard-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR CREATIVE SPACE</p>
+          <h1>Make something<br><span>worth sharing.</span></h1>
+          <p class="hero-sub">Design posters, presentations, social posts and more — right in your browser. No account needed.</p>
+          <div class="hero-buttons">
+            <button class="button button-primary button-large" id="heroCreate">＋ Start designing</button>
+            <button class="button button-quiet button-large" id="importProject">Import project ↗</button>
+            <input type="file" id="projectFileInput" accept=".json,.canvasly,application/json" hidden>
+          </div>
+          <p class="privacy-note"><span>●</span> Your work stays in this browser. Nothing is uploaded.</p>
+        </div>
+        <div class="hero-art" aria-label="Example colourful design cards">
+          <div class="art-card art-card-back"><span>IDEAS<br>IN BLOOM</span><b>✳</b></div>
+          <div class="art-card art-card-front"><small>CREATIVE STUDIO</small><strong>MAKE<br>IT<br>HAPPEN.</strong><i>↗</i></div>
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-sticker">✦</div>
+        </div>
+      </section>
+
+      <section class="quick-create section-block">
+        <div class="section-heading"><div><p class="eyebrow">PICK A CANVAS</p><h2>What are we creating today?</h2></div><button class="text-button" id="customSize">Custom size ↗</button></div>
+        <div class="preset-grid">
+          <button class="preset-card" data-preset="instagram"><span class="preset-icon icon-pink">▧</span><strong>Instagram post</strong><small>1080 × 1080 px</small></button>
+          <button class="preset-card" data-preset="story"><span class="preset-icon icon-orange">▯</span><strong>Story / Reel</strong><small>1080 × 1920 px</small></button>
+          <button class="preset-card" data-preset="poster"><span class="preset-icon icon-lilac">▤</span><strong>Poster</strong><small>1080 × 1350 px</small></button>
+          <button class="preset-card" data-preset="presentation"><span class="preset-icon icon-blue">▱</span><strong>Presentation</strong><small>1920 × 1080 px</small></button>
+          <button class="preset-card" data-preset="youtube"><span class="preset-icon icon-yellow">▶</span><strong>YouTube thumbnail</strong><small>1280 × 720 px</small></button>
+          <button class="preset-card" data-preset="document"><span class="preset-icon icon-green">▥</span><strong>Document</strong><small>816 × 1056 px</small></button>
+        </div>
+      </section>
+
+      <section class="section-block projects-section" id="projectsSection">
+        <div class="section-heading"><div><p class="eyebrow">YOUR WORK</p><h2 id="projectsHeading">Recent projects</h2></div><div class="project-tools"><input id="projectSearch" class="search-input" type="search" placeholder="Search projects…"><select id="projectSort" class="select-input" aria-label="Sort projects"><option value="updated">Recently edited</option><option value="name">Name</option><option value="created">Oldest first</option></select></div></div>
+        <div id="projectGrid" class="project-grid"></div>
+        <div id="emptyProjects" class="empty-state"><div class="empty-icon">✳</div><h3>Your canvas is waiting</h3><p>Create your first design. Your projects will appear here and stay saved in this browser.</p><button class="button button-primary" id="emptyCreate">Create your first design</button></div>
+      </section>
+      <footer class="dashboard-footer"><span>Canvasly Creative Studio</span><span>Local-first · No account · Your files stay yours</span></footer>
+    </main>
+
+    <main id="editorView" class="editor-view hidden">
+      <div class="editor-topbar">
+        <button class="icon-button back-button" id="backDashboard" title="Back to dashboard" aria-label="Back to dashboard">←</button>
+        <div class="editor-project-name"><input id="projectName" value="Untitled design" aria-label="Project name"><span id="saveStatus" class="save-status">Saved</span></div>
+        <div class="editor-tools-left">
+          <button class="icon-button" id="undoButton" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+          <button class="icon-button" id="redoButton" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+          <span class="toolbar-divider"></span>
+          <button class="icon-button" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+          <span id="zoomLabel" class="zoom-label">100%</span>
+          <button class="icon-button" id="zoomIn" title="Zoom in" aria-label="Zoom in">＋</button>
+          <button class="icon-button" id="fitCanvas" title="Fit page" aria-label="Fit page">⛶</button>
+        </div>
+        <div class="editor-tools-right">
+          <button class="button button-soft" id="saveNow">Save</button>
+          <button class="button button-outline" id="downloadProject">Download project</button>
+          <button class="button button-primary" id="downloadDesign">Download design ↓</button>
+        </div>
+      </div>
+
+      <div class="editor-main">
+        <aside class="tool-rail" aria-label="Editor tools">
+          <button class="rail-tool active" data-panel="design"><span>▧</span><small>Design</small></button>
+          <button class="rail-tool" data-panel="templates"><span>▦</span><small>Templates</small></button>
+          <button class="rail-tool" data-panel="elements"><span>◇</span><small>Elements</small></button>
+          <button class="rail-tool" data-panel="text"><span>T</span><small>Text</small></button>
+          <button class="rail-tool" data-panel="uploads"><span>⇧</span><small>Uploads</small></button>
+          <button class="rail-tool" data-panel="background"><span>◒</span><small>Background</small></button>
+          <button class="rail-tool" data-panel="draw"><span>✎</span><small>Draw</small></button>
+          <button class="rail-tool" data-panel="charts"><span>▥</span><small>Charts</small></button>
+          <button class="rail-tool" data-panel="tables"><span>▦</span><small>Tables</small></button>
+        </aside>
+
+        <aside class="asset-panel" id="assetPanel">
+          <div class="panel-heading"><div><p class="eyebrow">WORKSPACE</p><h2 id="panelTitle">Design</h2></div><button class="icon-button tiny" id="closePanel" title="Collapse panel">×</button></div>
+          <div id="panelContent" class="panel-content"></div>
+        </aside>
+
+        <section class="workspace" id="workspace">
+          <div class="workspace-toolbar"><div class="workspace-hint"><span class="hint-dot"></span> Select an object to edit it</div><div class="workspace-actions"><button class="small-tool" id="toggleRulers">Rulers</button><button class="small-tool" id="toggleGrid">Grid</button><button class="small-tool" id="toggleLayers">Layers</button></div></div>
+          <div class="canvas-scroll" id="canvasScroll">
+            <div class="canvas-stage" id="canvasStage"><canvas id="designCanvas" width="1080" height="1080" aria-label="Design canvas"></canvas></div>
+          </div>
+          <div class="page-strip"><div class="page-list" id="pageList"></div><button class="add-page-button" id="addPage">＋ Add page</button><button class="small-tool" id="duplicatePage">Duplicate</button><button class="small-tool" id="deletePage">Delete</button><span class="page-strip-spacer"></span><span id="canvasDimensions" class="dimensions-label">1080 × 1080 px</span></div>
+        </section>
+
+        <aside class="inspector" id="inspector">
+          <div class="inspector-header"><div><p class="eyebrow">PROPERTIES</p><h2 id="inspectorTitle">Page</h2></div><button class="icon-button tiny" id="inspectorCollapse" title="Collapse properties">›</button></div>
+          <div id="inspectorContent" class="inspector-content"></div>
+          <div class="layers-panel" id="layersPanel"><div class="layers-heading"><strong>Layers</strong><span id="layerCount">0</span></div><div id="layersList" class="layers-list"></div></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
